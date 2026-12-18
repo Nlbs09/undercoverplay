@@ -164,3 +164,12 @@ self.addEventListener('message', (event) => {
 	});
 });
 
+
+
+// Activate updates immediately so installed mobile versions do not wait for old tabs to close.
+self.addEventListener('install', (event) => {
+	event.waitUntil(self.skipWaiting());
+});
+self.addEventListener('activate', (event) => {
+	event.waitUntil(self.clients.claim());
+});
