@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797596194|5683339';
+const CACHE_VERSION = '1797613813|5876382';
 /** @type {string} */
 const CACHE_PREFIX = 'Undercover — Jeu-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -32,8 +32,8 @@ self.addEventListener('activate', (event) => {
 		}
 	).then(function () {
 		// Enable navigation preload if available.
-		return Promise.all([self.clients.claim(), ('navigationPreload' in self.registration) ? self.registration.navigationPreload.enable() : Promise.resolve()]);
-	}));
+		return ('navigationPreload' in self.registration) ? self.registration.navigationPreload.enable() : Promise.resolve();
+	}).then(() => self.clients.claim()));
 });
 
 /**
