@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797617921|8938430';
+const CACHE_VERSION = 'undercover-348320-20261218';
 /** @type {string} */
 const CACHE_PREFIX = 'Undercover — Jeu-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -168,8 +168,8 @@ self.addEventListener('message', (event) => {
 
 // Activate updates immediately so installed mobile versions do not wait for old tabs to close.
 self.addEventListener('install', (event) => {
-	event.waitUntil(self.skipWaiting());
+	 event.waitUntil(self.skipWaiting());
 });
 self.addEventListener('activate', (event) => {
-	event.waitUntil(self.clients.claim());
+	 event.waitUntil(self.clients.claim());
 });
