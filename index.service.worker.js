@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797581748|7975312';
+const CACHE_VERSION = '1797582602|5570032';
 /** @type {string} */
 const CACHE_PREFIX = 'Undercover — Jeu-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
